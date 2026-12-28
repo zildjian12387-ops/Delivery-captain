@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>دليفري كابتن | DELIVERY CAPTAIN</title>
+<style>
+:root{--navy:#102b46;--gold:#f4a62a;--bg:#f3f6f9;--ink:#182b3b;--muted:#637487}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(18px,calc((100% - 900px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{background:var(--gold);color:var(--navy);font-size:25px;border-radius:13px;padding:10px}
+.brand strong{font-size:18px;letter-spacing:.5px}.brand small{display:block;color:#d7e2ed;margin-top:4px}
+main{max-width:900px;margin:22px auto;padding:0 14px}.hero{background:var(--navy);color:white;border-radius:20px;padding:24px;margin-bottom:18px}
+.hero h1{font-size:clamp(24px,5vw,36px);margin:0 0 10px}.hero p{color:#d9e4ee;line-height:1.8;margin:0}
+.panel{background:white;border:1px solid #e1e7ed;border-radius:17px;padding:18px;margin:14px 0}
+h2{font-size:21px;margin:0 0 14px}.muted{color:var(--muted);font-size:14px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+button,.choice{font:inherit;cursor:pointer}.choice{border:1px solid #dce4eb;border-radius:14px;background:white;padding:16px;text-align:right;min-height:100px}
+.choice:hover,.choice.active{border:2px solid var(--gold);background:#fffaf0}.emoji{font-size:26px;display:block;margin-bottom:8px}
+button.primary{background:var(--gold);color:#102b46;border:0;border-radius:12px;padding:13px 18px;font-weight:bold}
+button.secondary{background:white;color:var(--navy);border:1px solid #cbd6e0;border-radius:12px;padding:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+label{display:block;font-weight:bold;margin:13px 0 7px}input,select{width:100%;padding:13px;border:1px solid #cbd6e0;border-radius:10px;font:inherit;background:white}
+.role{display:flex;align-items:center;gap:10px;border:1px solid #e0e6ec;padding:12px;border-radius:11px;margin:8px 0}
+.role input{width:auto;transform:scale(1.2)}.hidden{display:none!important}
+.notice{background:#fff6e5;border:1px solid #f2d49a;border-radius:12px;padding:12px;line-height:1.7;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🚴</div><div><strong>DELIVERY CAPTAIN</strong><small>دليفري كابتن | التوصيل والخدمات</small></div></div></header>
+<main>
+<section class="hero"><h1>كل خدمات التوصيل في مكان واحد</h1><p>اطلب احتياجاتك، اعرض منتجات متجرك، أو انضم إلى فريق الكباتن. ابدأ باختيار طريقة استخدامك للمنصة.</p></section>
+<section id="home" class="panel">
+<h2>أهلاً بك في دليفري كابتن</h2><p class="muted">يمكنك اختيار حساب واحد أو أكثر حسب احتياجك.</p>
+<div class="grid">
+<button class="choice" onclick="openSignup('عميل')"><span class="emoji">🛍️</span><b>عميل</b><div class="muted">تصفح واطلب المنتجات والخدمات</div></button>
+<button class="choice" onclick="openSignup('صاحب متجر')"><span class="emoji">🏪</span><b>صاحب متجر</b><div class="muted">اعرض منتجاتك واستقبل الطلبات</div></button>
+<button class="choice" onclick="openSignup('كابتن توصيل')"><span class="emoji">🛵</span><b>كابتن توصيل</b><div class="muted">انضم إلى خدمات التوصيل</div></button>
+</div>
+<div class="actions"><button class="secondary" onclick="showInfo()">عن المنصة</button></div>
+</section>
+<section id="signup" class="panel hidden">
+<h2>اختيار الحسابات والتسجيل</h2><p class="muted">حدد دورًا واحدًا أو أكثر. يمكنك تعديل اختيارك.</p>
+<div id="roles">
+<label class="role"><input type="checkbox" value="عميل" checked> عميل</label>
+<label class="role"><input type="checkbox" value="صاحب متجر"> صاحب متجر</label>
+<label class="role"><input type="checkbox" value="كابتن توصيل"> كابتن توصيل</label>
+</div>
+<label>دولة الأصل</label><select id="origin"><option>مصر</option><option>السعودية</option><option>الأردن</option><option>فلسطين</option><option>الإمارات</option><option>الكويت</option><option>دولة أخرى</option></select>
+<label>دولة الإقامة الحالية</label><select id="residence"><option>مصر</option><option>السعودية</option><option>الأردن</option><option>فلسطين</option><option>الإمارات</option><option>الكويت</option><option>دولة أخرى</option></select>
+<label>عرفت دليفري كابتن منين؟</label><select id="source" onchange="document.getElementById('other').classList.toggle('hidden',this.value!=='أخرى')"><option value="">اختر المصدر</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>WhatsApp</option><option>Messenger</option><option>Instagram</option><option>Gmail</option><option>Google</option><option>من صديق</option><option>أخرى</option></select>
+<input id="other" class="hidden" placeholder="اكتب المصدر الآخر">
+<div class="notice" style="margin-top:15px">هذه نسخة واجهة أولية تعمل داخل المتصفح. لا يتم إنشاء حساب حقيقي أو حفظ البيانات على خادم في هذه المرحلة.</div>
+<div class="actions"><button class="primary" onclick="previewSelection()">متابعة</button><button class="secondary" onclick="goHome()">رجوع</button></div>
+<div id="result" class="muted" aria-live="polite"></div>
+</section>
+<section id="info" class="panel hidden"><h2>عن DELIVERY CAPTAIN</h2><p class="muted">منصة تجمع العملاء والمتاجر وكباتن التوصيل وخدمات إدارة المتاجر والمخزون في مكان واحد، مع قابلية التوسع للدول العربية.</p><button class="secondary" onclick="goHome()">رجوع</button></section>
+</main>
+<footer>DELIVERY CAPTAIN · دليفري كابتن</footer>
+<script>
+function hideAll(){['home','signup','info'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function openSignup(role){hideAll();document.getElementById('signup').classList.remove('hidden');document.querySelectorAll('#roles input').forEach(x=>x.checked=x.value===role)}
+function goHome(){hideAll();document.getElementById('home').classList.remove('hidden')}
+function showInfo(){hideAll();document.getElementById('info').classList.remove('hidden')}
+function previewSelection(){let roles=[...document.querySelectorAll('#roles input:checked')].map(x=>x.value);let src=document.getElementById('source').value;if(!roles.length){alert('اختار نوع حساب واحد على الأقل');return}if(!src){alert('اختار عرفت الموقع منين');return}document.getElementById('result').textContent='اختياراتك: '+roles.join('، ')+' — دولة الأصل: '+document.getElementById('origin').value+' — الإقامة: '+document.getElementById('residence').value+'. هذه معاينة فقط ولم تُحفظ البيانات.'}
+</script></body></html>
